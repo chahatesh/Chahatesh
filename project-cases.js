@@ -52,18 +52,36 @@ const PROJECT_CASES = {
     }
   ]
 },
+    chachapad: {
+      title: 'ChaChaPad',
+      category: 'Electronics · PCB design · QMK',
+      image: 'images/chachapad-pcb.png',
+      gallery: ['images/chachapad-schematic.png'],
+      problem: 'I wanted a small macropad with keys and controls I could set up myself.',
+      architecture: ['Custom KiCad PCB', 'XIAO RP2040', 'Six mechanical keys', 'Rotary encoder', 'OLED display', 'Three RGB LEDs', 'QMK firmware'],
+      challenges: [
+        { title: 'Getting QMK to compile', text: 'The first build used the wrong I2C driver name. I switched to the driver supported by the RP2040 setup and got a firmware file to compile.' },
+        { title: 'Making space for the parts', text: 'The design fits six keys, a rotary encoder, an OLED, and three RGB LEDs on one small board.' }
+      ],
+      result: 'The PCB and case CAD files are in the repo, and QMK firmware compiled to a UF2 file. Hardware testing is still ahead.',
+      links: [
+        { text: 'ChaChaPad on GitHub', href: 'https://github.com/chahatesh/ChaChaPad' },
+        { text: 'Compiled firmware', href: 'https://github.com/chahatesh/ChaChaPad/blob/main/Code/chachapad_default.uf2' }
+      ]
+    },
     atlas: {
       title: 'Atlas AI',
-      category: 'AI · vision · voice · robotics',
+      category: 'AI · voice · vision · robotics',
       image: 'assets/atlas.webp',
       problem: 'I wanted an AI assistant that could remember past chats and control real devices.',
-      architecture: ['AI helpers', 'Memory store', 'Vision system', 'Voice input', 'Tool use', 'Local + cloud AI', 'Robot connection'],
+      architecture: ['AI helpers', 'Memory store', 'Vision system', 'Voice input', 'Custom local wake-word model', 'Tool use', 'Local + cloud AI', 'Robot connection'],
       challenges: [
         { title: 'Too much context', text: 'I keep the important parts of long tasks and cut repeats.' },
         { title: 'Passing work', text: 'Helpers lose track of tasks. One main helper keeps the plan.' },
-        { title: 'Slow vision', text: 'Camera images are slow to read. I process the useful parts in the background.' }
+        { title: 'Slow vision', text: 'Camera images are slow to read. I process the useful parts in the background.' },
+        { title: 'Custom wake word', text: 'I trained a custom model and validated streaming detection with ONNX on my local PC.' }
       ],
-      result: 'Still building. Goal: one helper that gets both software and the real world.',
+      result: 'Still building. The custom wake-word model now runs as an ONNX stream, and I packaged a release artifact. Goal: one helper that gets both software and the real world.',
       links: []
     },
     arm: {
@@ -139,7 +157,7 @@ const SHORT_PROJECT_DESCRIPTIONS = {
   "Ion Engine": "I tested a new module and filmed the setup sparking before I shut it down.",
   "My First PCB": "I designed a board with four LEDs and had 30 made for the hackathon I lead.",
   "Rocket flight controller PCB": "A small board that reads motion and air pressure and saves data to a microSD card.",
-  "Atlas AI": "I’m building an AI assistant that can remember chats, see, listen, and control robots.",
+  "Atlas AI": "I’m building a voice assistant with a custom wake-word model that runs locally.",
   "Understand": "An AI helper that uses what’s on my screen to understand what I’m working on.",
   "4-DOF Robotic Arm": "I designed and 3D printed a robot arm powered by servo motors.",
   "Versatile XY Gantry": "A pen plotter that turns digital designs into drawings on paper.",
@@ -171,7 +189,7 @@ const ADDITIONAL_PROJECTS = [
     "id": "fielddesk",
     "title": "FieldDesk",
     "category": "Web",
-    "description": "A web app project for REC Foundation robotics.",
+    "description": "A free scoring desk for RECF Engage and Achieve matches, with practice scoring, event schedules, results, and rankings.",
     "source": "https://fielddesk-recf.wasmer.app/",
     "linkText": "Open live site"
   },
@@ -196,6 +214,34 @@ const ADDITIONAL_PROJECTS = [
     "title": "Home Nodes",
     "category": "Electronics",
     "description": "I built an ESP32 prototype that uses a distance sensor to trigger a servo."
+  },
+  {
+    "id": "chachapad",
+    "title": "ChaChaPad",
+    "category": "Electronics",
+    "description": "A six-key custom macropad with an XIAO RP2040, rotary encoder, OLED, and three RGB LEDs. PCB and case CAD are in the repo, and QMK firmware compiles.",
+    "source": "https://github.com/chahatesh/ChaChaPad",
+    "linkText": "Source on GitHub",
+    "cover": "images/chachapad-pcb.png",
+    "alt": "ChaChaPad custom macropad PCB"
+  },
+  {
+    "id": "best-timer",
+    "title": "Best Timer",
+    "category": "Web",
+    "description": "A timer with normal countdowns and adjustable focus and break sessions.",
+    "source": "https://github.com/chahatesh/Best-Timer",
+    "linkText": "Source on GitHub"
+  },
+  {
+    "id": "three-d-pen-plotter",
+    "title": "3D Pen Plotter Prototype",
+    "category": "Robotics · In progress",
+    "description": "I’m testing a 3D-printed pen holder for my XY gantry. The first prints had fit and print issues, so I made a second version.",
+    "source": "https://github.com/chahatesh/3D-Pen-Plotter",
+    "journal": "https://github.com/chahatesh/3D-Pen-Plotter/blob/main/JOURNAL.md",
+    "cover": "images/pen-plotter-v2.jpg",
+    "alt": "Second printed version of my pen-plotter holder"
   },
   {
     "id": "hush-dictation",

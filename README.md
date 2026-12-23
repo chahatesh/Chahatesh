@@ -9,6 +9,10 @@ I am a 13-year-old student engineer and developer. I build projects that combine
 *   **Atlas AI**: An intelligent AI assistant with memory, vision, voice, and custom tools. Built for future robotics hardware deployment. (In development)
 *   **Robotic Arm**: A physical robotic arm built from scratch using custom CAD, 3D-printed parts, servos, and forward/inverse kinematics.
 *   **StudyPath**: An adaptive learning web platform that personalizes quizzes in real time. Scaled to over 1,000 student users.
+*   **ChaChaPad**: A six-key macropad with a custom PCB, case, and compiled QMK firmware.
+*   **FieldDesk**: A scoring desk for RECF Engage and Achieve matches, with practice scoring, schedules, and rankings.
+*   **Best Timer**: A normal countdown timer with adjustable focus and break sessions.
+*   **3D Pen Plotter Prototype**: An XY gantry project with a new 3D-printed pen holder in progress.
 
 ---
 
@@ -32,6 +36,6 @@ I am a 13-year-old student engineer and developer. I build projects that combine
 
 ### Live projects
 
-* [FieldDesk](https://fielddesk-recf.wasmer.app/)
+* [FieldDesk](https://fielddesk-recf.wasmer.app/) — scoring desk for RECF matches
 * [Motivate](https://motivate.wasmer.app/#today)
 * [Stock Market Practice](https://market-practice.wasmer.app/study.html)
